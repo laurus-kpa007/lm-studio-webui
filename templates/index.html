@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LM Studio WebUI - 다중 LLM 채팅</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-robot"></i> LM Studio WebUI</h1>
+            <div class="model-selector">
+                <select id="modelSelect">
+                    <option value="">모델 로딩 중...</option>
+                </select>
+                <button id="refreshModels" title="모델 새로고침">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="sidebar">
+                <div class="settings-panel">
+                    <h3><i class="fas fa-cog"></i> 설정</h3>
+                    
+                    <div class="setting-group">
+                        <label for="temperature">온도 (Temperature): <span id="tempValue">0.7</span></label>
+                        <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="maxTokens">최대 토큰 수:</label>
+                        <input type="number" id="maxTokens" min="1" max="4096" value="1000">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="streamMode" checked>
+                            스트리밍 모드
+                        </label>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>
+                            <input type="checkbox" id="showReasoning">
+                            추론 과정 표시
+                        </label>
+                    </div>
+                </div>
+
+                <div class="multimodal-panel">
+                    <h3><i class="fas fa-image"></i> 이미지</h3>
+                    <div class="image-upload">
+                        <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                        <button id="uploadBtn" class="upload-btn">
+                            <i class="fas fa-upload"></i> 이미지 업로드
+                        </button>
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                </div>
+
+                <div class="info-panel">
+                    <h3><i class="fas fa-info-circle"></i> 상태</h3>
+                    <div id="connectionStatus" class="status-item">
+                        <span class="status-label">연결 상태:</span>
+                        <span class="status-value" id="statusValue">확인 중...</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">현재 모델:</span>
+                        <span class="status-value" id="currentModel">없음</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <h2>🤖 LM Studio WebUI에 오신 것을 환영합니다!</h2>
+                        <p>다중 LLM 모델과 채팅하고, 이미지를 분석하며, 실시간 스트리밍을 경험해보세요.</p>
+                        <ul>
+                            <li>좌측에서 원하는 모델을 선택하세요</li>
+                            <li>이미지를 업로드하여 멀티모달 대화를 시작하세요</li>
+                            <li>설정에서 온도와 토큰 수를 조정하세요</li>
+                            <li>추론 과정을 보고 싶다면 해당 옵션을 체크하세요</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <div class="attached-image" id="attachedImage"></div>
+                    <div class="input-row">
+                        <textarea id="messageInput" placeholder="메시지를 입력하세요..." rows="1"></textarea>
+                        <div class="input-actions">
+                            <button id="attachImageBtn" title="이미지 첨부">
+                                <i class="fas fa-paperclip"></i>
+                            </button>
+                            <button id="sendBtn" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>응답을 기다리는 중...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

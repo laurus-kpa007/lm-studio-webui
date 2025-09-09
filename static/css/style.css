@@ -432,6 +432,158 @@ body {
     animation: pulse 1.5s ease-in-out infinite;
 }
 
+/* 마크다운 스타일링 */
+.message-text table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+}
+
+.message-text table th,
+.message-text table td {
+    border: 1px solid #dee2e6;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.message-text table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    color: #495057;
+}
+
+.message-text table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.message-text table tbody tr:hover {
+    background-color: #e9ecef;
+}
+
+.message-text code {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.875em;
+    color: #e83e8c;
+}
+
+.message-text pre {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 1rem;
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.message-text pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #495057;
+    font-size: 0.875em;
+}
+
+.message-text blockquote {
+    border-left: 4px solid #007bff;
+    margin: 1rem 0;
+    padding: 0.5rem 1rem;
+    background-color: rgba(0, 123, 255, 0.05);
+    font-style: italic;
+}
+
+.message-text ul, .message-text ol {
+    margin: 0.5rem 0;
+    padding-left: 2rem;
+}
+
+.message-text li {
+    margin-bottom: 0.25rem;
+}
+
+.message-text h1, .message-text h2, .message-text h3, 
+.message-text h4, .message-text h5, .message-text h6 {
+    margin: 1rem 0 0.5rem 0;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.message-text h1 { font-size: 1.5em; }
+.message-text h2 { font-size: 1.3em; }
+.message-text h3 { font-size: 1.1em; }
+.message-text h4 { font-size: 1em; }
+.message-text h5 { font-size: 0.9em; }
+.message-text h6 { font-size: 0.8em; }
+
+.message-text hr {
+    border: none;
+    border-top: 1px solid #e9ecef;
+    margin: 1rem 0;
+}
+
+.message-text a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.message-text a:hover {
+    text-decoration: underline;
+}
+
+.message-text img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 0.5rem 0;
+}
+
+.message-text strong {
+    font-weight: 600;
+}
+
+.message-text em {
+    font-style: italic;
+}
+
+.message-text del {
+    text-decoration: line-through;
+}
+
+/* 코드 하이라이팅을 위한 스타일 */
+.message-text .language-javascript,
+.message-text .language-python,
+.message-text .language-html,
+.message-text .language-css,
+.message-text .language-json {
+    position: relative;
+}
+
+.message-text .language-javascript::before { content: 'JavaScript'; }
+.message-text .language-python::before { content: 'Python'; }
+.message-text .language-html::before { content: 'HTML'; }
+.message-text .language-css::before { content: 'CSS'; }
+.message-text .language-json::before { content: 'JSON'; }
+
+.message-text .language-javascript::before,
+.message-text .language-python::before,
+.message-text .language-html::before,
+.message-text .language-css::before,
+.message-text .language-json::before {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background: #6c757d;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
 @media (max-width: 768px) {
     .container {
         margin: 0;
@@ -470,5 +622,17 @@ body {
     .model-selector select {
         min-width: 150px;
         font-size: 12px;
+    }
+    
+    .message-text table {
+        font-size: 0.8rem;
+        overflow-x: auto;
+        display: block;
+        white-space: nowrap;
+    }
+    
+    .message-text table th,
+    .message-text table td {
+        padding: 6px 8px;
     }
 }

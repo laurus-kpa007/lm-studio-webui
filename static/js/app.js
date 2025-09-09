@@ -472,11 +472,26 @@ class LMStudioWebUI {
     }
 
     formatMessage(content) {
-        return content
-            .replace(/\n/g, '<br>')
-            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-            .replace(/\*(.*?)\*/g, '<em>$1</em>')
-            .replace(/`([^`]+)`/g, '<code>$1</code>');
+        if (typeof marked !== 'undefined') {
+            // marked.js 설정
+            marked.setOptions({
+                breaks: true,
+                gfm: true,
+                tables: true,
+                sanitize: false,
+                smartLists: true,
+                smartypants: true
+            });
+            
+            return marked.parse(content);
+        } else {
+            // 폴백: 기본 마크다운 처리
+            return content
+                .replace(/\n/g, '<br>')
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/`([^`]+)`/g, '<code>$1</code>');
+        }
     }
 
     showLoading(message = '로딩 중...') {
